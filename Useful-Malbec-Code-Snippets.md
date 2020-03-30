@@ -45,7 +45,7 @@
 * [Section Schema](#section-schema)
     * [Header](#header)
     * [Footer](#footer)
-
+* [Activating the full visual editor](#activating-the-full-visual-editor)
 ## Tags
 ### Section Tag
 Compiles and displays the code in a section. Useful for large sections of a page like header or footer. <br>
@@ -1250,4 +1250,4 @@ end
 ## Activating the full visual editor
 * Create a template named index.liquid
 * Add `{{ content_for_index }}` to the file
-Create sections with schema. See `(rich-text.liquid, hero.liquid, image-bar.liquid)` on the poweredbyrev.com examples. 
+* Create sections with schema. See `(rich-text.liquid, hero.liquid, image-bar.liquid)` on the poweredbyrev.com examples. 
