@@ -12,9 +12,11 @@
 
 ### References
 ***
+
+* [Main Menu](https://github.com/carlosrev/rev365/wiki/Dashboard-Main-Menu)
+* [Glossary](https://github.com/carlosrev/rev365/wiki/Glossary)
 * [What to Avoid in Theme Development](https://github.com/carlosrev/rev365/wiki/What-to-Avoid-in-Theme-Development)
 * [Useful Malbec Code Snippets](https://github.com/carlosrev/rev365/wiki/Useful-Malbec-Code-Snippets)
-* [Glossary](https://github.com/carlosrev/rev365/wiki/Glossary)
 
 ### Discussions
 ***
