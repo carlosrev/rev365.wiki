@@ -1,3 +1,4 @@
+## Building Post Template
 In templates -> `post.liquid` is where the template needs to be built. 
 
 There are blogs and post. 
@@ -37,3 +38,5 @@ You can use this for a reference [Tags and Filters and Other helpful stuff](http
     {% endfor %}
 {% endpaginate %}
 ```
+## What to Avoid
+[You can see list of things to avoid when developing theme here.](https://github.com/carlosrev/rev365/wiki/What-to-Avoid-in-Theme-Development)
