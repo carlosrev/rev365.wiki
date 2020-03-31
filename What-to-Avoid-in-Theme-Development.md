@@ -1,0 +1,11 @@
+# What to Avoid in Theme Development
+* Hard coded links to assets unless it's in the content of a post or page. There is a liquid filter that gives you an assets url. Please use it. `{{ 'image_name' | image_url }}`. There are many examples in the example theme for you to look at. Most are also listed in the link I provided above. 
+* Hard coded links to posts or other paginated objects. There is a url method in the post drop for you to use. Please use it. 
+* Copied CSS from Invision. Please do not copy the css that  Invision provides in its entirety. Invision sets static widths and heights on everything. It also sets the font size, font colors, font type, and many other styles for every element. I do not want this. There should be general styles that are set on tags, classes, or ids that cover most of the site. There may be some cases where you need a special case. If so create a class for that special case. I do not want to see a 4000 line css file unless it's necessary.  I do not want to have to change a font size in 100 different places. 
+* Poorly formatted code. Please format your code appropriately. Closing html tags need to be on their own line unless the line is sort. 
+    * `<h1>Header</h1>` is okay. 
+    * `<div>4 lines with of text ...</div>` is not okay. 
+I would rather have 1000 lines of well formatted code than 500 lines of crap. 
+* Images in assets that should be user provided assets. For example in a page. No page assets should be in the Assets section. The Assets section is used for theme images. Pages are user created content (even tho you are creating them) and should never be at the theme level. 
+* Minified JS or CSS. It is not necessary to minify any js or css. Malbec will do that for you. I want to be able to read the JS and CSS when I open it. 
+* Hard coded Menus or forms - You have a menu and form builder, please use it. You can create multiple menus with their own templates. For example in the footer I'm sure there are links. You can create a menu template (menu.footer.liquid) that handles those links. This way a user can add edit and delete items easily. The same goes for forms. 
