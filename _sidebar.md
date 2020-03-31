@@ -3,20 +3,17 @@
 
 ***
 
-* Content 1
-* Content 2
-* Content 3
-* Content 3
+* [Malbec Site Schema](https://github.com/carlosrev/rev365/wiki/Malbec-Site-Schema)
+* [Building Post Template](https://github.com/carlosrev/rev365/wiki/Building-Post-Template)
 ### How To Guides
 ***
-* Content 1
-* Content 2
-* Content 3
-* Content 3
+* [Theme Development](https://github.com/carlosrev/rev365/wiki/Theme-Development)
+* [Style Settings for Malbec](https://github.com/carlosrev/rev365/wiki/Style-Settings-for-Malbec)
+
 ### References
 ***
-* Content 1
-* Content 2
+* [What to Avoid in Theme Development](https://github.com/carlosrev/rev365/wiki/What-to-Avoid-in-Theme-Development)
+* [Useful Malbec Code Snippets](https://github.com/carlosrev/rev365/wiki/Useful-Malbec-Code-Snippets)
 * Content 3
 * Content 3
 ### Discussions
