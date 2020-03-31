@@ -1,2 +1,2 @@
-This document offers programmers documentation and examples useful in working with Malbec. Programmers are expected to know and understand basic development in shopify. 
+This document offers programmers documentation and examples useful in working with Malbec. Programmers are expected to know and understand basic development process in shopify. 
 
