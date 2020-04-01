@@ -41,6 +41,12 @@ Information on which pages a person lands on and type of browser and device used
 ## LISTING SETTINGS 
 This is where your site is configured. Among other things, it allows you to configure your site title , meta description, favicon and meta keywords. You can also add your own settings.
 
+## SNIPPET 
+A snippet would be a small piece of reusable code like the sidebar that is on a lot of pages or the pagination that is used for anything that can be paginated.
+
+## SECTIONS 
+Sections can have blocks. The footer has blocks. The search section has blocks
+
 
 
 
