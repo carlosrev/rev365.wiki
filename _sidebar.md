@@ -5,7 +5,7 @@
 
 * [Malbec Site Schema](https://github.com/carlosrev/rev365/wiki/Malbec-Site-Schema)
 * [Building Post Template](https://github.com/carlosrev/rev365/wiki/Building-Post-Template)
-* [Failing Forms](https://github.com/carlosrev/rev365/wiki/Site-from-email-verification) 
+* [Forms that Send an Email](https://github.com/carlosrev/rev365/wiki/Site-from-email-verification) 
 
 ### How To Guides
 ***
