@@ -4,6 +4,7 @@
 * [Pagination](#pagination)
 * [Layout](#layout)
 * [URLs](#urls)
+* [API](#api)
 * [Important Notes](#important-notes)
 * [What to Avoid](#what-to-avoid)
 
@@ -145,6 +146,446 @@ You can create new templates by added a postfix to the name. For example you wil
 * `/blog_slug/tag/tag_name` - tag url
 * `/blog_slug?tag=tag_name` - tag url
 * `/events/event_slug` - event url (I haven't talked about events here. I don't think you will be using them and I need to look them over and make some changes at some point. 
+
+## API
+## Theme and ThemeFile API 
+
+** All requests require X-User-Email, X-User-Token and X-Api-Token and need to specify subdomain. ** 
+
+***
+
+### Theme
+
+**GET** `/api/v1/themes`
+
+Description: Returns all Themes
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/themes -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"` 
+
+Response: 
+
+`{
+  "themes":[
+    {
+      "id":25,
+      "name":"testing",
+      "created_at":"2020-09-10T13:40:35.518Z",
+      "updated_at":"2020-09-14T11:53:47.369Z",
+      "default":false,
+      "site_id":23
+    },
+    {
+      "id":18,
+      "name":"demo",
+      "created_at":"2020-04-01T06:47:44.333Z",
+      "updated_at":"2020-09-14T11:54:06.753Z",
+      "default":true,
+      "site_id":23
+    }
+  ]
+}` 
+
+***
+
+**POST** `/api/v1/themes `
+
+Description: Creates a Theme  
+
+Allowed params for creating: "name", "default" 
+
+Example: 
+
+`curl -X POST https://demo.malbec365.com/api/v1/themes -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"name":"test theme", "default":"false"}'`
+
+Response: 
+
+`{
+  "id":28,
+  "name":"test theme",
+  "created_at":"2020-09-17T11:11:15.153Z",
+  "updated_at":"2020-09-17T11:11:15.153Z",
+  "default":false,
+  "site_id":23
+}` 
+
+***
+
+**GET** `/api/v1/themes/:id`
+
+Description: Returns a specific Theme 
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/themes/28 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"` 
+
+Response: 
+
+`{
+  "id":28,
+  "name":"test theme",
+  "created_at":"2020-09-17T11:11:15.153Z",
+  "updated_at":"2020-09-17T11:11:15.153Z",
+  "default":false,
+  "site_id":23
+}`
+
+***
+
+**PATCH** `/api/v1/themes/:id`
+
+**PUT** `/api/v1/themes/:id`
+
+Description: Updates a specific Theme 
+
+Allowed params for updating: "name", "default" 
+
+Example: 
+
+`curl -X PATCH https://demo.malbec365.com/api/v1/themes/28 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"name":"updated theme"}'` 
+
+Response: 
+
+`{
+  "id":28,
+  "name":"updated theme",
+  "created_at":"2020-09-17T11:11:15.153Z",
+  "updated_at":"2020-09-17T11:28:08.552Z",
+  "default":false,
+  "site_id":23
+}`
+
+***
+
+**DELETE** `/api/v1/themes/:id`
+
+Description: Deletes a specific Theme 
+
+Example: 
+
+`curl -X DELETE https://demo.malbec365.com/api/v1/themes/28 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"` 
+
+Response: 
+
+`{
+  "id":28,
+  "name":"updated theme",
+  "created_at":"2020-09-17T11:11:15.153Z",
+  "updated_at":"2020-09-17T11:28:08.552Z",
+  "default":false,
+  "site_id":23
+}` 
+
+***
+
+### ThemeFile
+
+**GET** `/api/v1/theme_files/generate_robot`
+
+Description: Generates a Robot ThemeFile 
+
+Additional required params: "theme_id" 
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/generate_robot -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"theme_id":"THEME_ID"}'`
+
+Response: 
+
+`{
+  "content":"ROBOT_CONTENT_HERE",
+  "id":1272,
+  "theme_id":18,
+  "ext":"txt",
+  "name":"robot",
+  "created_at":"2020-06-16T06:04:11.198Z",
+  "updated_at":"2020-09-14T12:24:06.912Z",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "key":"NMqGfstLJwadOgtgTKTIVLsxgQtqLD"
+}`
+
+***
+
+**GET** `/api/v1/theme_files/generate_sitemap`
+
+Description: Generates a Sitemap ThemeFile 
+
+Additional required params: "theme_id" 
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/generate_sitemap -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"theme_id":"THEME_ID"}'`
+
+Response: 
+
+`{
+  "content":"SITEMAP_CONTENT_HERE",
+  "id":1273,
+  "theme_id":18,
+  "ext":"xml",
+  "name":"sitemap",
+  "created_at":"2020-06-16T06:04:11.223Z",
+  "updated_at":"2020-09-17T11:58:04.100Z",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "key":null
+}`
+
+***
+
+**GET** `/api/v1/theme_files/types`
+
+Description: Returns all allowed ThemeFile types 
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/types -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"` 
+
+Response: 
+
+`{
+  "types":[
+    "Asset",
+    "Config",
+    "Javascript",
+    "Layout",
+    "Section",
+    "Snippet",
+    "Stylesheet",
+    "Template"
+  ]
+}`
+
+***
+
+**GET** `/api/v1/theme_files`
+
+Description: Returns all ThemeFiles 
+
+Additional optional params: "theme_id", "type" 
+
+Example: 
+
+Returns all ThemeFiles from Site: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/types -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"`
+
+Returns all ThemeFiles under Theme: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/types -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"theme_id":"THEME_ID"}'`
+
+Returns all ThemeFiles with Type: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/types -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"type":"THEME_FILE_TYPE"}'` 
+
+Response: 
+
+`{
+  "theme_files":[
+    {
+      "id":1272,
+      "theme_id":18,
+      "name":"robot",
+      "created_at":"2020-06-16T06:04:11.198Z",
+      "updated_at":"2020-09-14T12:24:06.912Z",
+      "content":"ROBOT_CONTENT_HERE",
+      "global":true,
+      "order":0,
+      "compiled":null,
+      "ext":"txt",
+      "key":"NMqGfstLJwadOgtgTKTIVLsxgQtqLD"
+    }
+  ]
+}`
+
+***
+
+**POST** `/api/v1/theme_files`
+
+Description: Creates a ThemeFile 
+
+Additional required params: "theme_id", "type" 
+
+Allowed params for creating: "name", "content", "global", "order", "ext", "key" 
+
+Example: 
+
+`curl -X POST https://demo.malbec365.com/api/v1/theme_files -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"name":"test-section", "content":"test content", "ext":"liquid", "theme_id":"THEME_ID", "type":"THEME_FILE_TYPE"}'`
+
+Response: 
+
+`{
+  "id":1425,
+  "theme_id":18,
+  "name":"test-section",
+  "created_at":"2020-09-17T13:02:26.862Z",
+  "updated_at":"2020-09-17T13:02:26.862Z",
+  "content":"test content",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "ext":"liquid",
+  "key":null
+}`
+
+***
+
+**GET** `/api/v1/theme_files/:id`
+
+Description: Returns a specific ThemeFile 
+
+Example: 
+
+`curl -X GET https://demo.malbec365.com/api/v1/theme_files/1425 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"`
+
+Response: 
+
+`{
+  "id":1425,
+  "theme_id":18,
+  "name":"test-section",
+  "created_at":"2020-09-17T13:02:26.862Z",
+  "updated_at":"2020-09-17T13:02:26.862Z",
+  "content":"test content",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "ext":"liquid",
+  "key":null
+}`
+
+***
+
+**PATCH** `/api/v1/theme_files/:id`
+
+**PUT** `/api/v1/theme_files/:id`
+
+Description: Updates a specific ThemeFile 
+
+Allowed params for updating: "name", "content" 
+
+Example: 
+
+`curl -X PATCH https://demo.malbec365.com/api/v1/theme_files/1425 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN" -d '{"name":"edit-section"}'`
+
+Response: 
+
+`{
+  "id":1425,
+  "name":"edit-section",
+  "theme_id":18,
+  "ext":"liquid",
+  "content":"test content",
+  "created_at":"2020-09-17T13:02:26.862Z",
+  "updated_at":"2020-09-17T13:11:57.760Z",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "key":null
+}`
+
+***
+
+**DELETE** `/api/v1/theme_files/:id`
+
+Description: Deletes a specific ThemeFile 
+
+Example: 
+
+`curl -X DELETE https://demo.malbec365.com/api/v1/theme_files/1425 -H "Content-Type: application/json" -H "X-User-Email: USER_EMAIL" -H "X-User-Token: USER_AUTH_TOKEN" -H "X-Api-Token: SITE_API_TOKEN"`
+
+Response: 
+
+`{
+  "id":1425,
+  "theme_id":18,
+  "name":"edit-section",
+  "created_at":"2020-09-17T13:02:26.862Z",
+  "updated_at":"2020-09-17T13:11:57.760Z",
+  "content":"test-content",
+  "global":true,
+  "order":0,
+  "compiled":null,
+  "ext":"liquid",
+  "key":null
+}`
+
+***
+
+### Error Responses
+
+**"You need to sign in or sign up before continuing."**
+
+* Requires the X-User-Email and X-User-Token" for every requests
+
+
+**"Site not found."**
+
+* Requires a valid subdomain for the request
+
+
+**"Site Api Token is missing."**
+
+* Requires the X-Api-Token in the header
+
+
+**"Invalid Site Api Token."**
+
+* The subdomain in your request did not match the X-Api-Token
+
+
+**"Theme not found."**
+
+* Theme :id supplied is not found
+
+* If you have access to multiple Sites, make sure you provided the correct X-Api-Token in which the Theme :id is on
+
+
+**"ThemeFile needs a theme_id."**
+
+* Requires "theme_id"
+
+
+**"ThemeFile needs a name."**
+
+* Requires "name"
+
+
+**"ThemeFile needs a type."**
+
+* Requires "type"
+
+* If you have supplied "type", make sure it is among the allowed types
+
+
+**"ThemeFile an ext."**
+
+* Requires "ext"
+
+* If you have supplied "ext", make sure it is among the allowed extensions
+
+
+**"Sitemap/Robot generation needs a theme_id."**
+
+* Requires "theme_id"
+
+
+**"ThemeFile not found."**
+
+* ThemeFile :id supplied is not found
+
+* If you have access to multiple Sites, make sure you provided the correct X-Api-Token in which the ThemeFile :id is on
+
+
+**"A similar ThemeFile already exist with the same name/type/ext."**
+
+* Unable to create/update for a similar ThemeFile exist
+
+
 
 
 ## Important Notes
