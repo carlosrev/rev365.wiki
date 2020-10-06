@@ -13,6 +13,7 @@
 ***
 * [Theme Development](https://github.com/carlosrev/rev365/wiki/Theme-Development)
 * [Style Settings for Malbec](https://github.com/carlosrev/rev365/wiki/Style-Settings-for-Malbec)
+* [Frontend Users](https://github.com/carlosrev/rev365/wiki/Frontend-Users)
 
 ### References
 ***
