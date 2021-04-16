@@ -14,7 +14,7 @@
 * [Theme Development](https://github.com/carlosrev/rev365/wiki/Theme-Development)
 * [Style Settings for Malbec](https://github.com/carlosrev/rev365/wiki/Style-Settings-for-Malbec)
 * [Frontend Users](https://github.com/carlosrev/rev365/wiki/Frontend-Users)
-* [Add a Header on the Visual Editor](https://github.com/carlosrev/rev365/wiki/Install-Grammarly-Add-on)
+* [Search the Objects After Submitting the Form](https://github.com/carlosrev/rev365/wiki/Search-the-objects-after-submitting-the-form)
 
 ### References
 ***
