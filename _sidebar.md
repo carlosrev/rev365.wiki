@@ -14,7 +14,7 @@
 * [Theme Development](https://github.com/carlosrev/rev365/wiki/Theme-Development)
 * [Style Settings for Malbec](https://github.com/carlosrev/rev365/wiki/Style-Settings-for-Malbec)
 * [Frontend Users](https://github.com/carlosrev/rev365/wiki/Frontend-Users)
-* [Install Grammarly Add on](https://github.com/carlosrev/rev365/wiki/Install-Grammarly-Add-on)
+* [Add a Header on the Visual Editor](https://github.com/carlosrev/rev365/wiki/Install-Grammarly-Add-on)
 
 ### References
 ***
